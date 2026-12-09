@@ -3,7 +3,7 @@ import json
 
 from ..codec import encode, payload_hash
 from ..errors import ServiceError
-from . import journal, postings, semantics, withdrawals
+from . import journal, postings, revision, semantics, withdrawals
 
 
 def setup(db):
@@ -110,6 +110,11 @@ def review(db, data):
     return {'case': observed['case_id'], 'ordinal': order, 'verdict': verdict, 'outcome': live['outcome']}
 
 
+def revision_advice(db, data):
+    """Expose the revision-source ruling through the review entry family."""
+    return revision.advice(db, data)
+
+
 def timeline(db, data):
     row = load(db, data)
     after = journal.integer(data.get('after', 0), 0, journal.MAX_SEQUENCE, 'after')
@@ -141,5 +146,11 @@ def review_queue(db, data):
         if row['verdict'] == 'confirmed':
             reason = 'confirmation_stale'
         queued.append(dict(row, queue_reason=reason))
-    return {'version': version, 'incident_sequence': current_incidents, 'cases': queued,
-            'next_before': rows[limit - 1]['case_id'] if len(rows) > limit else None}
+    advice_scope = {key: data[key] for key in ('region', 'min_samples', 'confidence_level')
+                    if key in data}
+    advice_payload = revision.build_advice(db, advice_scope)
+    queue_result = {'version': version, 'incident_sequence': current_incidents, 'cases': queued,
+                    'next_before': rows[limit - 1]['case_id'] if len(rows) > limit else None}
+    for alias in ('revision_advice', 'recommendation', 'revision_sources', 'source_revision'):
+        queue_result[alias] = advice_payload
+    return queue_result

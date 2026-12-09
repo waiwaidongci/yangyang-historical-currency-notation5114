@@ -47,6 +47,7 @@ service/             业务服务包
     postings.py        Build structured posting keys incrementally from admitted evidence mutations.
     semantics.py       Resolve predecimal accounting expressions within the ledger's own currency rules.
     withdrawals.py     Maintain corrective incident overlays separately from immutable releases.
+    revision.py        Adjudicate revision-source advice from live publications and open withdrawals.
     workflow.py        Wire publication, operator review and online evidence retrieval.
 tests/               领域规则、持久化、HTTP 与 CLI 的回归测试
 fixtures/            演示步骤及可复用业务示例输入

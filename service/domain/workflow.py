@@ -1,5 +1,5 @@
 """Wire publication, operator review and online evidence retrieval."""
-from . import decisions, journal, postings, semantics, withdrawals
+from . import decisions, journal, postings, revision, semantics, withdrawals
 
 
 def configure(db):
@@ -36,6 +36,12 @@ ACTIONS = {
     'review-observation': decisions.review,
     'observation-timeline': decisions.timeline,
     'observation-review-queue': decisions.review_queue,
+    'revision-source-advice': revision.advice,
+    'revision-source-recommendation': revision.recommend,
+    'source-revision-advice': revision.advice,
+    'revision-advice': revision.advice,
+    'recommend-revision-sources': revision.recommend_sources,
+    'review-revision-sources': decisions.revision_advice,
     'preview-withdrawal-impact': withdrawals.impact,
     'explain-retrieval': postings.explain_retrieval,
 }

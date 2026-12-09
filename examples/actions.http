@@ -91,3 +91,28 @@ Content-Type: application/json
   "year": 1865,
   "ledger": "Old Quay"
 }
+
+###
+
+# 5. Revision-source advice for the review entry.
+#    Requires at least one activated source packet and open flag-evidence
+#    findings; the same payload is returned inside observation-review-queue
+#    as "revision_advice". Returns one unique primary, one alternative,
+#    per-source sample counts and a Wilson error range.
+POST {{base}}/v1/actions/revision-source-advice
+Content-Type: application/json
+
+{
+  "region": "River East",
+  "min_samples": 5,
+  "confidence_level": 0.95
+}
+
+###
+
+# 6. The same ruling through the existing review queue entry.
+POST {{base}}/v1/actions/observation-review-queue
+Content-Type: application/json
+
+{}
+
